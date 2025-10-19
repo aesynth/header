@@ -1,0 +1,159 @@
+<!-- GoodStrand Header / Horizontal Banner -->
+<div id="gs-header-root">
+  <style>
+    #gs-header-root { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+    .gs-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 30px;
+      border-bottom: 1px solid #eee;
+      background: #fff;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    /* Left section: logo + nav horizontally */
+    .gs-left {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    /* Logo styling */
+    .gs-logo {
+      font-weight: 700;
+      font-size: 24px;
+      letter-spacing: 0.3px;
+      color: #111;
+      text-decoration: none;
+    }
+
+    /* Nav bar horizontally inline */
+    .gs-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .gs-nav a {
+      color: #222;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 16px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+    .gs-nav a:hover {
+      background: #f5f5f5;
+    }
+
+    /* Right section: cart + login */
+    .gs-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .gs-auth {
+      background: #111;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+    .gs-auth:hover {
+      opacity: 0.9;
+    }
+
+    .gs-cart {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f7f7f7;
+      color: #111;
+      border-radius: 9999px;
+      padding: 8px 12px;
+      text-decoration: none;
+      position: relative;
+      font-weight: 600;
+    }
+    .gs-cart:hover {
+      background: #eee;
+    }
+    .gs-cart-icon {
+      width: 18px;
+      height: 18px;
+    }
+    .gs-cart-badge {
+      min-width: 18px;
+      height: 18px;
+      padding: 0 6px;
+      border-radius: 9999px;
+      background: #111;
+      color: #fff;
+      font-size: 12px;
+      line-height: 18px;
+      text-align: center;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 768px) {
+      .gs-nav {
+        gap: 12px;
+      }
+      .gs-logo {
+        font-size: 20px;
+      }
+    }
+  </style>
+
+  <header class="gs-header">
+    <div class="gs-left">
+      <a href="#" class="gs-logo" onclick="event.preventDefault()">GoodStrand</a>
+      <nav class="gs-nav">
+        <a href="#" onclick="event.preventDefault()">Products</a>
+        <a href="#" onclick="event.preventDefault()">The Science</a>
+        <a href="#" onclick="event.preventDefault()">Our Story</a>
+        <a href="#" onclick="event.preventDefault()">Get Started</a>
+      </nav>
+    </div>
+
+    <div class="gs-right">
+      <a href="#" class="gs-cart" onclick="event.preventDefault()">
+        <svg class="gs-cart-icon" viewBox="0 0 24 24" fill="none">
+          <path d="M6 6h.7l1.2 9.4a2 2 0 0 0 2 1.6h6.3a2 2 0 0 0 2-1.6L21 9H8.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="10" cy="20" r="1.5" fill="currentColor"/>
+          <circle cx="18" cy="20" r="1.5" fill="currentColor"/>
+        </svg>
+        <span>Cart</span>
+        <span class="gs-cart-badge" id="gs-cart-count">0</span>
+      </a>
+      <a href="#" class="gs-auth" id="gs-auth-btn" onclick="event.preventDefault()">Log in</a>
+    </div>
+  </header>
+
+  <script>
+    // Simple placeholder logic
+    (function () {
+      var isLoggedIn = false;
+      var authBtn = document.getElementById('gs-auth-btn');
+      function updateAuth() {
+        authBtn.textContent = isLoggedIn ? 'Account' : 'Log in';
+      }
+      updateAuth();
+
+      var cartCountEl = document.getElementById('gs-cart-count');
+      var count = 0;
+      function setCartCount(n) {
+        count = Math.max(0, parseInt(n, 10) || 0);
+        cartCountEl.textContent = count;
+      }
+      window.GS_setCartCount = setCartCount;
+      window.GS_addToCart = function (n) { setCartCount(count + (n || 1)); };
+    })();
+  </script>
+</div>
+<!-- End GoodStrand Header -->
